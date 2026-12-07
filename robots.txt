@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /version.json
+Disallow: /source.json

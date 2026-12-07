@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10B981">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="darkreader-lock">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <title>冻小梨 · 应用下载中心</title>
   <style>
     :root {
@@ -80,15 +83,25 @@
       width: 68px;
       height: 68px;
       border-radius: 16px;
-      background: linear-gradient(135deg, #10b981, #059669);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      font-size: 30px;
-      font-weight: 700;
       flex-shrink: 0;
-      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.45);
+      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.35);
+      forced-color-adjust: none;
+      -webkit-forced-color-adjust: none;
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      forced-color-adjust: none;
+      -webkit-forced-color-adjust: none;
     }
 
     .hero-meta h1 {
@@ -400,7 +413,7 @@
     <!-- 顶部应用信息 -->
     <section class="card">
       <div class="hero">
-        <div class="app-icon" aria-hidden="true">梨</div>
+        <div class="app-icon"><img src="/assets/icon-campuspocket.webp" width="68" height="68" alt="冻小梨 CampusPocket 应用图标"></div>
         <div class="hero-meta">
           <h1>
             <span id="appName">冻小梨</span>
