@@ -76,7 +76,11 @@
     .hero {
       display: flex;
       align-items: center;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 14px 16px;
+      min-width: 0;
+      min-height: 68px;
+      padding: 2px 0;
     }
 
     .app-icon {
@@ -104,51 +108,81 @@
       -webkit-forced-color-adjust: none;
     }
 
+    .hero-meta {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
     .hero-meta h1 {
       font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.02em;
+      line-height: 1.35;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 4px 8px;
       flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    /* 应用名占据剩余整行宽度再折行，不会被压成「一行一字」竖排 */
+    .hero-meta h1 > span:first-of-type {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
     }
 
     .version-pill {
       font-size: 12px;
       font-weight: 600;
+      line-height: 1.5;
       padding: 2px 9px;
       border-radius: 999px;
       background: var(--brand-soft);
       color: var(--brand);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .hero-meta p {
       font-size: 13.5px;
       color: var(--text-muted);
       margin-top: 4px;
+      overflow-wrap: break-word;
     }
 
     .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 14px;
+      align-items: center;
+      gap: 6px 14px;
       margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
       font-size: 12.5px;
       color: var(--text-muted);
+      min-width: 0;
     }
 
-    .meta-row span {
+    /* 元信息条目：整条 nowrap + 不收缩，换行由 .meta-row 的 wrap 承担 */
+    .meta-row > span {
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      flex-shrink: 0;
+      max-width: 100%;
+      white-space: nowrap;
+    }
+
+    .meta-row strong {
+      white-space: nowrap;
     }
 
     .line-badge {
       color: var(--brand);
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* Download sections */
@@ -162,17 +196,28 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      min-width: 0;
+    }
+
+    .section-title > span:first-child {
+      min-width: 0;
+      overflow-wrap: break-word;
     }
 
     .tag-rec {
       font-size: 11px;
       font-weight: 600;
+      line-height: 1.5;
       padding: 2px 8px;
       border-radius: 6px;
       background: var(--brand-soft);
       color: var(--brand);
       text-transform: none;
       letter-spacing: 0;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn-group {
@@ -185,16 +230,21 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 8px;
       width: 100%;
+      min-width: 0;
       padding: 13px 18px;
       border-radius: 12px;
       font-size: 15px;
       font-weight: 600;
+      line-height: 1.4;
+      text-align: center;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
       transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      overflow-wrap: break-word;
     }
 
     .btn:active { transform: scale(0.985); }
@@ -217,6 +267,8 @@
       border-color: var(--border);
       font-size: 13.5px;
       padding: 10px 14px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn-secondary:hover { border-color: var(--brand); }
 
@@ -224,15 +276,22 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      min-width: 0;
+    }
+
+    .btn-row > * {
+      min-width: 0;
     }
 
     .sub-links {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 8px 16px;
       margin-top: 12px;
       font-size: 12.5px;
       color: var(--text-muted);
+      min-width: 0;
     }
 
     .sub-links a, .sub-links button {
@@ -244,6 +303,9 @@
       cursor: pointer;
       padding: 0;
       border-bottom: 1px dashed var(--border);
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
     }
 
     .sub-links a:hover, .sub-links button:hover {
@@ -263,6 +325,9 @@
     .changelog-list li {
       position: relative;
       padding-left: 16px;
+      min-width: 0;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
 
     .changelog-list li::before {
@@ -287,15 +352,24 @@
       word-break: break-all;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px 10px;
       cursor: pointer;
+      min-width: 0;
+    }
+
+    .sha-box > span:first-child {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .sha-box:hover { color: var(--text); }
 
     .sha-copy {
       flex-shrink: 0;
+      white-space: nowrap;
       font-family: inherit;
       font-size: 11px;
       padding: 3px 8px;
@@ -381,6 +455,9 @@
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
+      line-height: 1.5;
+      max-width: calc(100vw - 32px);
+      text-align: center;
       opacity: 0;
       pointer-events: none;
       transition: all 0.2s ease;
@@ -392,9 +469,80 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 520px) {
+      body { padding: 20px 12px 40px; }
+
       .card { padding: 20px; }
+
+      /* 顶栏：图标与文字块允许换行，高度由内容决定（min-height 兜底） */
+      .hero {
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .hero-meta h1 { font-size: 20px; }
+
+      /* 元信息逐条换行，条目内部保持短文本完整 */
+      .meta-row {
+        gap: 6px 12px;
+        font-size: 12px;
+      }
+
+      .section-title { font-size: 12.5px; }
+
+      .btn {
+        padding: 12px 14px;
+        font-size: 14.5px;
+      }
+
+      .btn-secondary {
+        font-size: 13px;
+        padding: 10px 12px;
+      }
+
+      .sub-links { gap: 8px 12px; }
+
+      /* SHA 值独占一行，复制按钮右对齐，避免长哈希撑破容器 */
+      .sha-box { align-items: flex-start; }
+
+      .sha-box > span:first-child { flex: 1 1 100%; }
+
+      .sha-copy {
+        align-self: flex-end;
+        margin-left: auto;
+      }
+    }
+
+    @media (max-width: 420px) {
       .btn-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 380px) {
+      body { padding: 16px 10px 32px; }
+
+      .card { padding: 16px; }
+
+      .hero { gap: 10px; }
+
+      .app-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+      }
+
+      .hero-meta h1 { font-size: 18px; }
+
+      .version-pill {
+        font-size: 11px;
+        padding: 2px 8px;
+      }
+
+      .meta-row { font-size: 11.5px; }
+
+      .btn {
+        font-size: 14px;
+        padding: 11px 12px;
+      }
     }
   </style>
 </head>
