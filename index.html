@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10B981">
+  <title>冻小梨 · 应用下载中心</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --brand: #10b981;
+      --brand-hover: #059669;
+      --brand-soft: rgba(16, 185, 129, 0.12);
+      --ios-bg: #111827;
+      --ios-hover: #1f2937;
+      --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-subtle: #1e293b;
+        --text: #f8fafc;
+        --text-muted: #94a3b8;
+        --border: #1f2937;
+        --brand: #10b981;
+        --brand-hover: #34d399;
+        --brand-soft: rgba(16, 185, 129, 0.16);
+        --ios-bg: #f8fafc;
+        --ios-hover: #e2e8f0;
+        --shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 30px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.45);
+    }
+
+    .hero-meta h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .version-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .hero-meta p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .meta-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .line-badge {
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    /* Download sections */
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tag-rec {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.985); }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+
+    .btn-ios {
+      background: var(--ios-bg);
+      color: var(--surface);
+    }
+    .btn-ios:hover { background: var(--ios-hover); }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-color: var(--border);
+      font-size: 13.5px;
+      padding: 10px 14px;
+    }
+    .btn-secondary:hover { border-color: var(--brand); }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .sub-links a, .sub-links button {
+      color: var(--text-muted);
+      text-decoration: none;
+      background: none;
+      border: none;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .sub-links a:hover, .sub-links button:hover {
+      color: var(--brand);
+      border-bottom-color: var(--brand);
+    }
+
+    /* Highlights / Changelog */
+    .changelog-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .changelog-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .changelog-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+
+    .sha-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      word-break: break-all;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .sha-box:hover { color: var(--text); }
+
+    .sha-copy {
+      flex-shrink: 0;
+      font-family: inherit;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--brand); }
+
+    /* WeChat / QQ in-app browser overlay */
+    .wx-mask {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      padding: 24px;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .wx-mask.show { display: flex; }
+
+    .wx-arrow {
+      font-size: 40px;
+      line-height: 1;
+      margin-right: 10px;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .wx-tip {
+      margin-top: 14px;
+      max-width: 300px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .wx-tip strong { color: #34d399; }
+
+    .wx-dismiss {
+      margin-top: 12px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 10000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .card { padding: 20px; }
+      .btn-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 微信 / QQ 内置浏览器遮罩 -->
+  <div id="wxMask" class="wx-mask" role="dialog" aria-label="请在浏览器中打开">
+    <div class="wx-arrow">↗</div>
+    <div class="wx-tip">
+      <div>当前在<strong>微信 / QQ 内置浏览器</strong>中打开，无法直接下载安装包。</div>
+      <div style="margin-top: 8px;">请点击右上角 <strong>···</strong> 菜单，选择 <strong>「在默认浏览器中打开」</strong>。</div>
+      <button id="wxDismiss" class="wx-dismiss" type="button">仅查看版本信息</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 顶部应用信息 -->
+    <section class="card">
+      <div class="hero">
+        <div class="app-icon" aria-hidden="true">梨</div>
+        <div class="hero-meta">
+          <h1>
+            <span id="appName">冻小梨</span>
+            <span id="versionPill" class="version-pill">加载中…</span>
+          </h1>
+          <p id="appSubtitle">东华理工大学纯本地校园聚合 App</p>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <span>发布日期：<strong id="releaseDate">--</strong></span>
+        <span>包体大小：<strong id="apkSize">--</strong></span>
+        <span>当前主线：<span id="activeLineLabel" class="line-badge">--</span></span>
+      </div>
+    </section>
+
+    <!-- Android 下载卡片 -->
+    <section id="androidCard" class="card">
+      <div class="section-title">
+        <span>Android 安装包（.apk）</span>
+        <span id="androidRec" class="tag-rec" style="display:none;">推荐当前设备</span>
+      </div>
+
+      <div class="btn-group">
+        <a id="androidPrimaryBtn" class="btn btn-primary" href="#" rel="noopener">
+          下载 Android 最新版
+        </a>
+      </div>
+
+      <div class="sub-links">
+        <a id="androidFallbackLink" href="#" target="_blank" rel="noopener">备用线路（GitHub Releases）</a>
+        <a id="lanzouLink" href="#" target="_blank" rel="noopener" style="display:none;">蓝奏云网盘</a>
+        <a id="releasePageLink" href="#" target="_blank" rel="noopener">全部历史版本</a>
+      </div>
+
+      <div id="shaBox" class="sha-box" title="点击复制 SHA-256 校验值" style="display:none;">
+        <span>SHA-256: <span id="shaValue"></span></span>
+        <span class="sha-copy">复制</span>
+      </div>
+    </section>
+
+    <!-- iOS 自签卡片 -->
+    <section id="iosCard" class="card">
+      <div class="section-title">
+        <span>iOS 自签版（SideStore / AltStore）</span>
+        <span id="iosRec" class="tag-rec" style="display:none;">推荐当前设备</span>
+      </div>
+
+      <div class="btn-group">
+        <a id="sidestoreBtn" class="btn btn-ios" href="#">
+          一键添加到 SideStore（推荐）
+        </a>
+        <div class="btn-row">
+          <a id="altstoreBtn" class="btn btn-secondary" href="#">添加到 AltStore</a>
+          <button id="copySourceBtn" class="btn btn-secondary" type="button">复制更新源链接</button>
+        </div>
+      </div>
+
+      <div class="sub-links">
+        <a id="ipaPrimaryLink" href="#" rel="noopener">下载 .ipa 安装包（高速）</a>
+        <a id="ipaFallbackLink" href="#" target="_blank" rel="noopener">GitHub 备用 .ipa</a>
+        <a id="sideloadGuideLink" href="#" target="_blank" rel="noopener">iOS 自签教程</a>
+      </div>
+    </section>
+
+    <!-- 更新日志卡片 -->
+    <section class="card">
+      <div class="section-title">
+        <span>更新日志</span>
+      </div>
+      <ul id="changelogList" class="changelog-list">
+        <li>正在读取最新版本信息…</li>
+      </ul>
+    </section>
+
+    <footer>
+      <a href="https://ncxiaofeng.top" target="_blank" rel="noopener">ncxiaofeng.top</a>
+      ·
+      <a href="./version.json" target="_blank" rel="noopener">version.json</a>
+      ·
+      <a href="./source.json" target="_blank" rel="noopener">source.json</a>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const ua = navigator.userAgent || "";
+      const isWeChatOrQQ = /MicroMessenger|QQ\/|MQQBrowser.*TBS/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+
+      // 1. 微信 / QQ 内置浏览器引导
+      const wxMask = document.getElementById("wxMask");
+      if (isWeChatOrQQ) {
+        wxMask.classList.add("show");
+      }
+      document.getElementById("wxDismiss").addEventListener("click", function () {
+        wxMask.classList.remove("show");
+      });
+
+      // 2. 平台推荐高亮 & 排序
+      if (isIOS) {
+        document.getElementById("iosRec").style.display = "inline-block";
+        const main = document.querySelector("main");
+        const androidCard = document.getElementById("androidCard");
+        const iosCard = document.getElementById("iosCard");
+        main.insertBefore(iosCard, androidCard);
+      } else if (isAndroid) {
+        document.getElementById("androidRec").style.display = "inline-block";
+      }
+
+      // 工具函数
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return "--";
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2200);
+      }
+
+      async function copyText(text, okMsg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(okMsg);
+        } catch (_) {
+          const input = document.createElement("textarea");
+          input.value = text;
+          input.style.position = "fixed";
+          input.style.opacity = "0";
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand("copy");
+          document.body.removeChild(input);
+          showToast(okMsg);
+        }
+      }
+
+      // 3. 动态拉取 version.json
+      fetch("./version.json", { cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          const useGithub = data.activeLine === "github";
+
+          document.getElementById("appName").textContent = data.appName || "冻小梨";
+          document.getElementById("appSubtitle").textContent = data.appSubtitle || "";
+          document.getElementById("versionPill").textContent = "v" + data.versionName + " (" + data.versionCode + ")";
+          document.getElementById("releaseDate").textContent = data.releaseDate || "--";
+          document.getElementById("apkSize").textContent = formatBytes(data.sizeBytes);
+          document.getElementById("activeLineLabel").textContent = useGithub ? "GitHub 备用线路" : "腾讯云 COS 国内高速";
+
+          // Android 按钮
+          const primaryApk = useGithub ? (data.fallbackUrl || data.apkUrl) : (data.apkUrl || data.fallbackUrl);
+          const fallbackApk = useGithub ? (data.apkUrl || data.fallbackUrl) : (data.fallbackUrl || data.apkUrl);
+          const androidPrimaryBtn = document.getElementById("androidPrimaryBtn");
+          androidPrimaryBtn.href = primaryApk;
+          androidPrimaryBtn.textContent = "下载 Android v" + data.versionName + (useGithub ? "（GitHub）" : "（国内高速）");
+
+          const androidFallbackLink = document.getElementById("androidFallbackLink");
+          androidFallbackLink.href = fallbackApk;
+          androidFallbackLink.textContent = useGithub ? "切换腾讯云 COS 线路" : "备用线路（GitHub Releases）";
+
+          if (data.lanzouUrl) {
+            const lanzou = document.getElementById("lanzouLink");
+            lanzou.href = data.lanzouUrl;
+            lanzou.textContent = "蓝奏云网盘" + (data.lanzouCode ? "（提取码 " + data.lanzouCode + "）" : "");
+            lanzou.style.display = "inline";
+          }
+
+          if (data.releasePageUrl) {
+            document.getElementById("releasePageLink").href = data.releasePageUrl;
+          }
+
+          if (data.sha256) {
+            document.getElementById("shaValue").textContent = data.sha256;
+            const shaBox = document.getElementById("shaBox");
+            shaBox.style.display = "flex";
+            shaBox.addEventListener("click", function () {
+              copyText(data.sha256, "已复制 SHA-256 校验值");
+            });
+          }
+
+          // iOS 按钮
+          const ios = data.ios || {};
+          const sourceUrl = ios.sourceUrl || (location.origin + "/source.json");
+          document.getElementById("sidestoreBtn").href = "sidestore://source?url=" + encodeURIComponent(sourceUrl);
+          document.getElementById("altstoreBtn").href = "altstore://source?url=" + encodeURIComponent(sourceUrl);
+          document.getElementById("copySourceBtn").addEventListener("click", function () {
+            copyText(sourceUrl, "已复制更新源地址");
+          });
+
+          const primaryIpa = useGithub ? (ios.fallbackIpaUrl || ios.ipaUrl) : (ios.ipaUrl || ios.fallbackIpaUrl);
+          const fallbackIpa = useGithub ? (ios.ipaUrl || ios.fallbackIpaUrl) : (ios.fallbackIpaUrl || ios.ipaUrl);
+          document.getElementById("ipaPrimaryLink").href = primaryIpa || "#";
+          document.getElementById("ipaFallbackLink").href = fallbackIpa || "#";
+          if (ios.sideloadGuideUrl) {
+            document.getElementById("sideloadGuideLink").href = ios.sideloadGuideUrl;
+          }
+
+          // 更新日志
+          const list = document.getElementById("changelogList");
+          list.innerHTML = "";
+          const items = Array.isArray(data.highlights) && data.highlights.length
+            ? data.highlights
+            : (data.changelog || "").split("\n").filter(Boolean);
+          items.forEach(function (text) {
+            const li = document.createElement("li");
+            li.textContent = text;
+            list.appendChild(li);
+          });
+        })
+        .catch(function (err) {
+          document.getElementById("versionPill").textContent = "加载失败";
+          document.getElementById("changelogList").innerHTML = "<li>读取 version.json 失败：" + err.message + "</li>";
+        });
+    })();
+  </script>
+</body>
+</html>

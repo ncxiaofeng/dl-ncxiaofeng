@@ -1,0 +1,34 @@
+{
+  "appName": "冻小梨",
+  "appSubtitle": "东华理工大学纯本地校园聚合 App",
+  "activeLine": "cos",
+  "versionName": "0.7.6",
+  "versionCode": 23,
+  "releaseDate": "2026-12-05",
+  "updatedAt": "2026-12-05T12:00:00+08:00",
+  "changelog": "1. 3D 物理折射分离式双玻璃岛底栏（Android AGSL & iOS Impeller GLSL 双端对齐）\n2. 实景透明通道云层、电影感天空色板与「天气 × 卡片」物理交互\n3. Android 实况胶囊 / 流体云与 iOS 灵动岛全生命周期闭环\n4. 智慧树 WebView 稳定性加固、120Hz 高刷优化与 arm64-v8a 包体瘦身",
+  "highlights": [
+    "3D 物理折射分离式双玻璃岛底栏（Android AGSL & iOS Impeller GLSL 双端对齐）",
+    "实景透明通道云层、电影感天空色板与「天气 × 卡片」物理交互",
+    "Android 实况胶囊 / 流体云与 iOS 灵动岛全生命周期闭环",
+    "智慧树 WebView 稳定性加固、120Hz 高刷优化与 arm64-v8a 包体瘦身"
+  ],
+  "apkName": "CampusPocket-0.7.6.apk",
+  "apkUrl": "https://release-1497478895.cos.ap-shanghai.myqcloud.com/releases/CampusPocket-0.7.6.apk",
+  "fallbackUrl": "https://github.com/ncxiaofeng/CampusPocket/releases/download/v0.7.6/CampusPocket-0.7.6.apk",
+  "releasePageUrl": "https://github.com/ncxiaofeng/CampusPocket/releases/latest",
+  "sizeBytes": 27899262,
+  "sha256": "d86afd8db4fd075ddd12839fb6749aeb1ed83cfc486a2eff60aba62473446623",
+  "lanzouUrl": "https://ncxiaofeng.lanzoub.com/b0j1u822d",
+  "lanzouCode": "c3bc",
+  "ios": {
+    "versionName": "0.7.6",
+    "minOSVersion": "15.0",
+    "ipaName": "CampusPocket-iOS-0.7.6-unsigned.ipa",
+    "ipaUrl": "https://release-1497478895.cos.ap-shanghai.myqcloud.com/releases/CampusPocket-iOS-0.7.6-unsigned.ipa",
+    "fallbackIpaUrl": "https://github.com/ncxiaofeng/CampusPocket/releases/download/ios-v0.7.6/CampusPocket-iOS-0.7.6-unsigned.ipa",
+    "sizeBytes": 0,
+    "sourceUrl": "https://dl.ncxiaofeng.top/source.json",
+    "sideloadGuideUrl": "https://github.com/ncxiaofeng/CampusPocket/blob/main/docs/IOS_SIDELOAD.md"
+  }
+}

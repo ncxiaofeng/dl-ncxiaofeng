@@ -1,0 +1,55 @@
+{
+  "name": "冻小梨 iOS 自签源",
+  "subtitle": "东华理工大学纯本地校园聚合 App（未越狱免费自签）",
+  "description": "面向东华理工大学（ECUT）学生的纯本地校园服务 App，零付费开发者权限，支持 SideStore / AltStore 免费 Apple ID 自签与续签。",
+  "iconURL": "https://raw.githubusercontent.com/ncxiaofeng/CampusPocket/main/ios_flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+  "website": "https://dl.ncxiaofeng.top",
+  "tintColor": "#10B981",
+  "apps": [
+    {
+      "name": "冻小梨",
+      "bundleIdentifier": "com.ecut.campuspocket",
+      "developerName": "ncxiaofeng",
+      "subtitle": "课表 · 成绩 · 电费 · U净 · 798 · 学习通 · 校园卡",
+      "localizedDescription": "东华理工大学校园服务聚合 App（iOS 未越狱免费自签版）。纯本地无后端，凭据仅保存于本机 Keychain，支持校园网直连、校外 WebVPN 代理、电费、U净免配置、慧生活798、学习通与离线扫码。",
+      "iconURL": "https://raw.githubusercontent.com/ncxiaofeng/CampusPocket/main/ios_flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "tintColor": "#10B981",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.7.6",
+          "date": "2026-12-05",
+          "localizedDescription": "3D 物理折射分离式双玻璃岛底栏（斯涅尔定律 RGB 色散 + 菲涅耳 + 陀螺仪高光）、实景透明通道云层与「天气 × 卡片」物理交互、灵动岛全生命周期闭环与智慧树 WebView 加固、120Hz 性能止血与包体瘦身。",
+          "downloadURL": "https://release-1497478895.cos.ap-shanghai.myqcloud.com/releases/CampusPocket-iOS-0.7.6-unsigned.ipa",
+          "size": 0,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.6.5",
+          "date": "2026-11-28",
+          "localizedDescription": "修复校内已登录误报零信任门户与新设备验证码页秒退；补全宿舍电费、U净免配置登录与坐标纠偏、慧生活798 扫码启停、超星学习通、可选自动登录与一次性安全配置码。",
+          "downloadURL": "https://github.com/ncxiaofeng/CampusPocket/releases/download/ios-v0.6.5/CampusPocket-iOS-0.6.5-unsigned.ipa",
+          "size": 0,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.6.4",
+          "date": "2026-11-27",
+          "localizedDescription": "冻小梨 iOS 自签首版：统一身份认证单点登录、校外 WebVPN 代理、首页天气、课表、成绩、考试、空闲教室、通知公告、校园卡与图书馆空位。",
+          "downloadURL": "https://github.com/ncxiaofeng/CampusPocket/releases/download/ios-v0.6.4/CampusPocket-iOS-0.6.4-unsigned.ipa",
+          "size": 8480906,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "仅用于本地离线扫描慧生活798 设备二维码与高级配置二维码。",
+          "NSLocalNetworkUsageDescription": "用于在校园网环境下直连学校内网教务系统（172.20.130.13）。",
+          "NSLocationWhenInUseUsageDescription": "仅用于获取当前位置坐标以查询校园逐小时天气预报。"
+        }
+      }
+    }
+  ],
+  "news": []
+}
