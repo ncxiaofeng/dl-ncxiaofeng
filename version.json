@@ -18,7 +18,7 @@
     "打开 App「更多 → 高级配置 → 从官网安全获取配置」获取 8 位设备短码，一键跳转官网 https://ecut.app.ncxiaofeng.top/claim 提交一次性兑换码并验证；"
   ],
   "apkName": "CampusPocket-0.7.9.apk",
-  "apkUrl": "https://files.ncxiaofeng.top/releases/CampusPocket-0.7.9.apk",
+  "apkUrl": "https://dl.ncxiaofeng.top/releases/CampusPocket-0.7.9.apk",
   "fallbackUrl": "https://github.com/ncxiaofeng/CampusPocket/releases/download/v0.7.9/CampusPocket-0.7.9.apk",
   "releasePageUrl": "https://github.com/ncxiaofeng/CampusPocket/releases/latest",
   "sizeBytes": 28072379,
@@ -29,7 +29,7 @@
     "versionName": "0.7.9",
     "minOSVersion": "15.0",
     "ipaName": "CampusPocket-iOS-0.7.9-unsigned.ipa",
-    "ipaUrl": "https://files.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.9-unsigned.ipa",
+    "ipaUrl": "https://dl.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.9-unsigned.ipa",
     "fallbackIpaUrl": "https://github.com/ncxiaofeng/CampusPocket/releases/download/ios-v0.7.9/CampusPocket-iOS-0.7.9-unsigned.ipa",
     "sizeBytes": 9403590,
     "sourceUrl": "https://dl.ncxiaofeng.top/source.json",

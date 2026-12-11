@@ -20,7 +20,7 @@
           "version": "0.7.9",
           "date": "2026-12-11",
           "localizedDescription": "# 冻小梨 iOS 自签版 0.7.9\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9403590 bytes\n- **自签与 7 天续签指南**：查看仓库内 [docs/IOS_SIDELOAD.md](https://github.com/ncxiaofeng/CampusPocket/blob/main/docs/IOS_SIDELOAD.md)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
-          "downloadURL": "https://files.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.9-unsigned.ipa",
+          "downloadURL": "https://dl.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.9-unsigned.ipa",
           "size": 9403590,
           "minOSVersion": "15.0"
         },
