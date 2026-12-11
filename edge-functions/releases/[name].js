@@ -47,23 +47,13 @@ export async function onRequest(context) {
   const ifNoneMatch = request.headers.get("If-None-Match");
   if (ifNoneMatch) upstreamHeaders.set("If-None-Match", ifNoneMatch);
 
-  // 优先走腾讯云 COS 上海桶直连（国内极速）
-  let upstreamResp = await fetch(asset.cosUrl, {
+  // 腾讯云 COS 默认域名对 APK/IPA 做内容检测会固定返回 403 DownloadForbidden，
+  // 因此由 EdgeOne 边缘节点直接流式回源 GitHub Releases 并开启 24h 边缘缓存。
+  const upstreamResp = await fetch(asset.githubUrl, {
     method: request.method,
     headers: upstreamHeaders,
     redirect: "follow",
   });
-
-  // COS 偶发 403/404 时无缝降级回源 GitHub Releases，保证永不中断
-  let sourceTag = "cos";
-  if (!upstreamResp.ok && upstreamResp.status !== 206 && upstreamResp.status !== 304) {
-    sourceTag = "github-fallback";
-    upstreamResp = await fetch(asset.githubUrl, {
-      method: request.method,
-      headers: upstreamHeaders,
-      redirect: "follow",
-    });
-  }
 
   if (!upstreamResp.ok && upstreamResp.status !== 206 && upstreamResp.status !== 304) {
     return new Response(`Upstream Error (${upstreamResp.status})`, {
@@ -76,7 +66,7 @@ export async function onRequest(context) {
   headers.set("Content-Disposition", `attachment; filename="${asset.filename}"`);
   headers.set("Cache-Control", "public, max-age=86400, s-maxage=86400");
   headers.set("X-Content-Type-Options", "nosniff");
-  headers.set("X-CP-Source", sourceTag);
+  headers.set("X-CP-Source", "edgeone-github");
   for (const key of ["Content-Length", "Content-Range", "Accept-Ranges", "ETag", "Last-Modified"]) {
     const val = upstreamResp.headers.get(key);
     if (val) headers.set(key, val);
