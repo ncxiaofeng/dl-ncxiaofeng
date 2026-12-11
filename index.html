@@ -723,18 +723,18 @@
           document.getElementById("versionPill").textContent = "v" + data.versionName + " (" + data.versionCode + ")";
           document.getElementById("releaseDate").textContent = data.releaseDate || "--";
           document.getElementById("apkSize").textContent = formatBytes(data.sizeBytes);
-          document.getElementById("activeLineLabel").textContent = useGithub ? "GitHub 备用线路" : "腾讯云 COS 国内高速";
+          document.getElementById("activeLineLabel").textContent = useGithub ? "GitHub Releases（主线）" : "镜像加速线路";
 
           // Android 按钮
           const primaryApk = useGithub ? (data.fallbackUrl || data.apkUrl) : (data.apkUrl || data.fallbackUrl);
           const fallbackApk = useGithub ? (data.apkUrl || data.fallbackUrl) : (data.fallbackUrl || data.apkUrl);
           const androidPrimaryBtn = document.getElementById("androidPrimaryBtn");
           androidPrimaryBtn.href = primaryApk;
-          androidPrimaryBtn.textContent = "下载 Android v" + data.versionName + (useGithub ? "（GitHub）" : "（国内高速）");
+          androidPrimaryBtn.textContent = "下载 Android v" + data.versionName + (useGithub ? "（GitHub Releases）" : "（镜像加速）");
 
           const androidFallbackLink = document.getElementById("androidFallbackLink");
           androidFallbackLink.href = fallbackApk;
-          androidFallbackLink.textContent = useGithub ? "切换腾讯云 COS 线路" : "备用线路（GitHub Releases）";
+          androidFallbackLink.textContent = useGithub ? "备用加速线路（EdgeOne）" : "备用线路（GitHub Releases）";
 
           if (data.lanzouUrl) {
             const lanzou = document.getElementById("lanzouLink");
@@ -767,8 +767,12 @@
 
           const primaryIpa = useGithub ? (ios.fallbackIpaUrl || ios.ipaUrl) : (ios.ipaUrl || ios.fallbackIpaUrl);
           const fallbackIpa = useGithub ? (ios.ipaUrl || ios.fallbackIpaUrl) : (ios.fallbackIpaUrl || ios.ipaUrl);
-          document.getElementById("ipaPrimaryLink").href = primaryIpa || "#";
-          document.getElementById("ipaFallbackLink").href = fallbackIpa || "#";
+          const ipaPrimaryLink = document.getElementById("ipaPrimaryLink");
+          const ipaFallbackLink = document.getElementById("ipaFallbackLink");
+          ipaPrimaryLink.href = primaryIpa || "#";
+          ipaPrimaryLink.textContent = useGithub ? "下载 .ipa 安装包（GitHub）" : "下载 .ipa 安装包（镜像加速）";
+          ipaFallbackLink.href = fallbackIpa || "#";
+          ipaFallbackLink.textContent = useGithub ? "备用加速 .ipa（EdgeOne）" : "GitHub 备用 .ipa";
           if (ios.sideloadGuideUrl) {
             document.getElementById("sideloadGuideLink").href = ios.sideloadGuideUrl;
           }
