@@ -5,7 +5,7 @@
   "versionName": "0.7.9",
   "versionCode": 27,
   "releaseDate": "2026-12-11",
-  "updatedAt": "2026-12-11T16:06:01+08:00",
+  "updatedAt": "2026-12-11T16:12:10+08:00",
   "changelog": "# 冻小梨 0.7.9\n\n## Android & iOS 双端同步 · 安全配置体系升级 & 表格识别增强\n\n- **双端版本号严格对齐 `0.7.9 (27)`**：Android 与 iOS 自签版同步升级至 `0.7.9 (27)`，完整兼容全版本应用内检查更新提示。\n- 本轮重点：将运行期第三方配置码全面升级为 **设备绑定端到端加密签发（`cp_claim` v2）**，并大幅增强 Android 端 **剪贴板 / 截图表格结构化考试与调课识别** 准确率。\n\n## 一、安全配置码升级至 `cp_claim` v2（设备绑定 · 端到端加密 · 防二次分发）\n\n- **移除旧版 COS 预签名配置码（`cp_claim` v1）**：不再依赖客户端自觉 DELETE，彻底杜绝明文链接被抓包或二维码被二次转发。\n- **P-256 端到端加密绑定本机**：\n  - 每台设备首次使用时在 Android Keystore / iOS Keychain 生成持久 ECDSA P-256 设备指纹密钥；\n  - 每次申请在内存中临时生成 ECDH P-256 密钥对，官网后端仅用该临时公钥经 `ECDH → HKDF-SHA256 → AES-256-GCM` 加密下发，**密文仅发起申请的这台设备可解**，App 拉取成功后服务端原子阅后即焚。\n- **官网 + 交流群自助领码闭环**：\n  - 打开 App「更多 → 高级配置 → 从官网安全获取配置」获取 8 位设备短码，一键跳转官网 `https://ecut.app.ncxiaofeng.top/claim` 提交一次性兑换码并验证；\n  - 支持 `campuspocket://claim?code=...` Deep Link 回跳冻小梨自动拉取、本地私钥解密并锁定保存（不显示明文防抄写）。\n  - 一次性兑换码可在冻小梨交流群（QQ 群 `163103375`）向机器人发送 `/领码` 自助获取（按 QQ 号 30 天限 2 次，默认电费 + 798 全功能）。\n\n## 二、剪贴板 & 截图考试 / 加课表格结构化识别增强（Android）\n\n- **新增纯本地表格解析引擎（`ScheduleTableParser`）**：针对教务处与各学院下发的多列考试安排表、含合并单元格的截图与群通知，支持自动识别表头列映射、合并单元格向下填充与多班级行拆分。\n- **精准防误判**：对教室借用表、成绩登记表、普通群通知等非考试/课表文本自动过滤，避免误导入脏数据。\n- **黄金样本验证**：8 类真实校内考试通知/表格截图黄金基线识别通过率从 `1/8` 提升至 **`8/8`**，原有解析与 `.ics` 导出测试零退化。\n\n---\n\n- `versionCode = 27`、`versionName = \"0.7.9\"`，iOS `0.7.9+27`，Android 全量单元测试 528/528 全部通过。",
   "highlights": [
     "双端版本号严格对齐 0.7.9 (27)：Android 与 iOS 自签版同步升级至 0.7.9 (27)，完整兼容全版本应用内检查更新提示。",
@@ -26,11 +26,11 @@
   "lanzouUrl": "https://ncxiaofeng.lanzoub.com/b0j1u822d",
   "lanzouCode": "c3bc",
   "ios": {
-    "versionName": "0.7.8b",
+    "versionName": "0.7.9",
     "minOSVersion": "15.0",
-    "ipaName": "CampusPocket-iOS-0.7.8b-unsigned.ipa",
-    "ipaUrl": "https://files.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.8b-unsigned.ipa",
-    "fallbackIpaUrl": "https://github.com/ncxiaofeng/CampusPocket/releases/download/ios-v0.7.8b/CampusPocket-iOS-0.7.8b-unsigned.ipa",
+    "ipaName": "CampusPocket-iOS-0.7.9-unsigned.ipa",
+    "ipaUrl": "https://files.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.9-unsigned.ipa",
+    "fallbackIpaUrl": "https://github.com/ncxiaofeng/CampusPocket/releases/download/ios-v0.7.9/CampusPocket-iOS-0.7.9-unsigned.ipa",
     "sizeBytes": 9403590,
     "sourceUrl": "https://dl.ncxiaofeng.top/source.json",
     "sideloadGuideUrl": "https://github.com/ncxiaofeng/CampusPocket/blob/main/docs/IOS_SIDELOAD.md"
