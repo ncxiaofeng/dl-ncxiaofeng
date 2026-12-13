@@ -1,5 +1,6 @@
 const APK_RE = /^(CampusPocket-(\d+\.\d+\.\d+[A-Za-z0-9]*(?:[-+][A-Za-z0-9.]+)?)\.apk)$/;
 const IPA_RE = /^(CampusPocket-iOS-(\d+\.\d+\.\d+[A-Za-z0-9]*(?:[-+][A-Za-z0-9.]+)?)-unsigned\.ipa)$/;
+const QUEMING_APK_RE = /^(Queming-(?:v)?(\d+\.\d+\.\d+[A-Za-z0-9]*(?:[-+][A-Za-z0-9.]+)?)(?:-release)?\.apk)$/;
 
 const COS_ORIGIN = "https://release-1497478895.cos.ap-shanghai.myqcloud.com/releases";
 
@@ -23,6 +24,17 @@ function resolveAsset(rawName) {
       contentType: "application/octet-stream",
       cosUrl: `${COS_ORIGIN}/${encodeURIComponent(m[1])}.bin`,
       githubUrl: `https://github.com/ncxiaofeng/CampusPocket/releases/download/ios-v${m[2]}/${encodeURIComponent(m[1])}`,
+    };
+  }
+  m = name.match(QUEMING_APK_RE);
+  if (m) {
+    const ver = m[2];
+    return {
+      filename: `Queming-${ver}.apk`,
+      version: ver,
+      contentType: "application/vnd.android.package-archive",
+      githubUrl: `https://github.com/ncxiaofeng/queming/releases/download/v${ver}/Queming-v${ver}-release.apk`,
+      fallbackGithubUrl: `https://github.com/ncxiaofeng/queming/releases/download/v${ver}/app-release.apk`,
     };
   }
   return null;
@@ -49,11 +61,19 @@ export async function onRequest(context) {
 
   // 腾讯云 COS 默认域名对 APK/IPA 做内容检测会固定返回 403 DownloadForbidden，
   // 因此由 EdgeOne 边缘节点直接流式回源 GitHub Releases 并开启 24h 边缘缓存。
-  const upstreamResp = await fetch(asset.githubUrl, {
+  let upstreamResp = await fetch(asset.githubUrl, {
     method: request.method,
     headers: upstreamHeaders,
     redirect: "follow",
   });
+
+  if (upstreamResp.status === 404 && asset.fallbackGithubUrl) {
+    upstreamResp = await fetch(asset.fallbackGithubUrl, {
+      method: request.method,
+      headers: upstreamHeaders,
+      redirect: "follow",
+    });
+  }
 
   if (!upstreamResp.ok && upstreamResp.status !== 206 && upstreamResp.status !== 304) {
     return new Response(`Upstream Error (${upstreamResp.status})`, {
