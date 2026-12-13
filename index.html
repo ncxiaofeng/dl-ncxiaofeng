@@ -11,66 +11,199 @@
   <title>冻小梨 · 应用下载中心</title>
   <style>
     :root {
-      --bg: #f6f8fa;
-      --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
+      color-scheme: light;
+      --bg: #eef7f5;
+      --surface: rgba(255, 255, 255, 0.8);
+      --surface-strong: rgba(255, 255, 255, 0.94);
+      --surface-subtle: rgba(241, 245, 249, 0.86);
       --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
+      --text-muted: #475569;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-glow: rgba(16, 185, 129, 0.3);
       --brand: #10b981;
       --brand-hover: #059669;
       --brand-soft: rgba(16, 185, 129, 0.12);
-      --ios-bg: #111827;
-      --ios-hover: #1f2937;
-      --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
-      --radius: 18px;
+      --ios-bg: #0f172a;
+      --ios-hover: #1e293b;
+      --ios-text: #f8fafc;
+      --shadow: 0 14px 36px -14px rgba(15, 23, 42, 0.12);
+      --glow-a: rgba(16, 185, 129, 0.2);
+      --glow-b: rgba(14, 165, 233, 0.16);
+      --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.76) 56%, rgba(246, 252, 250, 0.88) 100%);
+      --glass-fill-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.86) 56%, rgba(246, 252, 250, 0.96) 100%);
+      --glass-edge: rgba(15, 23, 42, 0.09);
+      --glass-specular: rgba(255, 255, 255, 0.95);
+      --glass-inner: rgba(15, 23, 42, 0.04);
+      --glass-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.14), 0 1px 2px rgba(15, 23, 42, 0.05);
+      --spot-glow: rgba(16, 185, 129, 0.11);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius: 22px;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b1120;
-        --surface: #111827;
-        --surface-subtle: #1e293b;
-        --text: #f8fafc;
-        --text-muted: #94a3b8;
-        --border: #1f2937;
-        --brand: #10b981;
-        --brand-hover: #34d399;
-        --brand-soft: rgba(16, 185, 129, 0.16);
-        --ios-bg: #f8fafc;
-        --ios-hover: #e2e8f0;
-        --shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.55);
-      }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #071018;
+      --surface: rgba(15, 26, 38, 0.78);
+      --surface-strong: rgba(20, 34, 48, 0.92);
+      --surface-subtle: rgba(30, 41, 59, 0.72);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(52, 211, 153, 0.34);
+      --brand: #34d399;
+      --brand-hover: #10b981;
+      --brand-soft: rgba(52, 211, 153, 0.16);
+      --ios-bg: #f8fafc;
+      --ios-hover: #e2e8f0;
+      --ios-text: #0f172a;
+      --shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.6);
+      --glow-a: rgba(16, 185, 129, 0.18);
+      --glow-b: rgba(14, 165, 233, 0.16);
+      --glass-fill: linear-gradient(180deg, rgba(26, 44, 62, 0.86) 0%, rgba(14, 24, 36, 0.74) 56%, rgba(20, 34, 50, 0.84) 100%);
+      --glass-fill-hover: linear-gradient(180deg, rgba(34, 56, 78, 0.92) 0%, rgba(18, 32, 48, 0.84) 56%, rgba(26, 44, 64, 0.9) 100%);
+      --glass-edge: rgba(148, 163, 184, 0.24);
+      --glass-specular: rgba(255, 255, 255, 0.22);
+      --glass-inner: rgba(255, 255, 255, 0.06);
+      --glass-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.68), 0 1px 2px rgba(0, 0, 0, 0.36);
+      --spot-glow: rgba(52, 211, 153, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(620px circle at 10% 4%, var(--glow-a), transparent 60%),
+        radial-gradient(640px circle at 92% 12%, var(--glow-b), transparent 58%);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 28px 16px 48px;
+      padding: 20px 16px calc(48px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .container {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
+    /* 顶部悬浮液态玻璃胶囊（与 ncxiaofeng.top / ecut.app 统一） */
+    .top-bar {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 50px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-edge);
+      background: var(--glass-fill);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-specular), inset 0 -1px 0 var(--glass-inner);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+    }
+
+    .top-nav-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .top-link:hover {
+      color: var(--text);
+      background: var(--brand-soft);
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-edge);
+      background: var(--glass-fill);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 var(--glass-specular);
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-pill:hover {
+      border-color: var(--border-glow);
+      background: var(--glass-fill-hover);
+      transform: translateY(-1px);
+    }
+
+    .theme-pill:active { transform: scale(0.97); }
+
     .card {
+      position: relative;
+      overflow: hidden;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--glass-edge);
       border-radius: var(--radius);
       padding: 24px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow), inset 0 1px 0 var(--glass-specular), inset 0 -1px 0 var(--glass-inner);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      transition: transform 0.28s var(--ease-spring), border-color 0.25s ease, box-shadow 0.28s var(--ease-spring);
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card:hover {
+      border-color: var(--border-glow);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0;
+        background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--spot-glow), transparent 64%);
+        transition: opacity 0.32s var(--ease-spring);
+      }
+
+      .card:hover::before { opacity: 1; }
     }
 
     /* Header */
@@ -244,34 +377,37 @@
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.22s var(--ease-spring), background 0.2s ease, border-color 0.2s ease, box-shadow 0.22s var(--ease-spring);
       overflow-wrap: break-word;
     }
 
     .btn:active { transform: scale(0.985); }
 
     .btn-primary {
-      background: var(--brand);
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
       color: #ffffff;
+      box-shadow: 0 10px 22px -10px rgba(16, 185, 129, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
-    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-primary:hover { transform: translateY(-1.5px); box-shadow: 0 14px 26px -10px rgba(16, 185, 129, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.36); opacity: 0.96; }
 
     .btn-ios {
       background: var(--ios-bg);
-      color: var(--surface);
+      color: var(--ios-text);
+      box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
-    .btn-ios:hover { background: var(--ios-hover); }
+    .btn-ios:hover { background: var(--ios-hover); transform: translateY(-1.5px); }
 
     .btn-secondary {
-      background: var(--surface-subtle);
+      background: var(--glass-fill);
       color: var(--text);
-      border-color: var(--border);
+      border-color: var(--glass-edge);
       font-size: 13.5px;
       padding: 10px 14px;
       white-space: nowrap;
       flex-shrink: 0;
+      box-shadow: inset 0 1px 0 var(--glass-specular);
     }
-    .btn-secondary:hover { border-color: var(--brand); }
+    .btn-secondary:hover { border-color: var(--border-glow); background: var(--glass-fill-hover); transform: translateY(-1px); }
 
     .btn-row {
       display: grid;
@@ -445,19 +581,24 @@
       50% { transform: translateY(-6px); }
     }
 
-    /* Toast */
+    /* Toast：液态玻璃胶囊 */
     .toast {
       position: fixed;
-      bottom: 28px;
+      bottom: calc(28px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #0f172a;
-      color: #fff;
+      background: var(--glass-fill);
+      border: 1px solid var(--glass-edge);
+      color: var(--text);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
+      font-weight: 600;
       line-height: 1.5;
       max-width: calc(100vw - 32px);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-specular), inset 0 -1px 0 var(--glass-inner);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
       text-align: center;
       opacity: 0;
       pointer-events: none;
@@ -559,6 +700,15 @@
   </div>
 
   <main class="container">
+    <!-- 顶部悬浮液态玻璃胶囊栏 -->
+    <nav class="top-bar" aria-label="站点导航">
+      <div class="top-nav-links">
+        <a class="top-link" href="https://ncxiaofeng.top">← ncxiaofeng.top</a>
+        <a class="top-link" href="https://ecut.app.ncxiaofeng.top">冻小梨官网</a>
+      </div>
+      <button id="themeToggle" class="theme-pill" type="button" aria-label="切换深浅色主题">深浅主题</button>
+    </nav>
+
     <!-- 顶部应用信息 -->
     <section class="card">
       <div class="hero">
@@ -793,6 +943,37 @@
           document.getElementById("versionPill").textContent = "加载失败";
           document.getElementById("changelogList").innerHTML = "<li>读取 version.json 失败：" + err.message + "</li>";
         });
+
+      // 4. 深浅主题切换（持久化 + 系统跟随）
+      (function initTheme() {
+        const root = document.documentElement;
+        const btn = document.getElementById("themeToggle");
+        const saved = localStorage.getItem("dl-theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        function apply(theme) {
+          root.setAttribute("data-theme", theme);
+          if (btn) btn.textContent = theme === "dark" ? "浅色" : "深色";
+        }
+        apply(saved || (prefersDark ? "dark" : "light"));
+        if (btn) {
+          btn.addEventListener("click", function () {
+            const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            localStorage.setItem("dl-theme", next);
+            apply(next);
+          });
+        }
+      })();
+
+      // 5. 桌面端卡片跟手光学微光
+      if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.querySelectorAll(".card").forEach(function (el) {
+          el.addEventListener("pointermove", function (e) {
+            const rect = el.getBoundingClientRect();
+            el.style.setProperty("--mx", (e.clientX - rect.left).toFixed(1) + "px");
+            el.style.setProperty("--my", (e.clientY - rect.top).toFixed(1) + "px");
+          });
+        });
+      }
     })();
   </script>
 </body>
