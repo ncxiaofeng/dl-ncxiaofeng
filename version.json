@@ -5,7 +5,7 @@
   "versionName": "0.7.10",
   "versionCode": 28,
   "releaseDate": "2026-12-13",
-  "updatedAt": "2026-12-13T20:11:53+08:00",
+  "updatedAt": "2026-12-13T20:17:08+08:00",
   "changelog": "# 冻小梨 0.7.10\n\n## Android & iOS 双端同步 · 全局液态玻璃体系、极简课表重设计 & 核心修复\n\n- **双端版本号严格对齐 `0.7.10 (28)`**：Android（`versionCode = 28`）与 iOS 自签版（`0.7.10+28`）同步升级。\n\n## 一、全局液态玻璃（Liquid Glass）与 120Hz 稳帧升级（Android）\n\n- **单层链式液态玻璃管线**：全新落地 `LayerBackdrop` + `drawBackdrop` 单层链式 `RenderEffect`（`vibrancy` + `blur` + 边缘透镜折射与贴边微色散 + 双端对角追光），覆盖首页、课表、校园卡、更多全部 4 个一级 Tab，解决校园卡页底栏未模糊问题；内容卡片保持零离屏开销与零硬件投影，锁定 120Hz 丝滑滚动。\n- **灵动悬浮底栏与三档画质**：重做底栏选中态液态水滴透镜胶囊（顶部柔光斑 + 拖动放大拉伸与轻果冻回弹 + 21dp 图标 / 10.5sp 标签居中）；设置页「更多设置 → 液态玻璃画质」支持「强 / 均衡（默认）/ 精简」实时切换并持久化，Android 12 及以下自动安全降级。\n- **全局交互与过渡**：统一接入按压微放大 + 指尖聚光 + 滑出取消反馈，首页天气卡 ↔ 沉浸式天气页接入 `SharedTransitionLayout` 共享元素形变过渡；修复滚屏后雨滴自动落到当前最顶部可见卡片。\n\n## 二、极简液态玻璃课表页重设计（Android）\n\n- **去网格 + 午休 / 晚休分段**：移除纵横深灰网格线，在第 4/5 节与第 8/9 节间插入半透 `午休` / `晚休` 分隔胶囊。\n- **莫兰迪低饱和半透色板**：启用低饱和半透玻璃色块 + `0.75dp` 顶部极轻微光边，拉开课程名 / 地点 / 教师排版层级；天气雨滴在课表页与课程文字分层隔离。\n- **左右滑动切周与精简顶栏**：接入 `HorizontalPager` 支持左右平滑切周，顶栏精简为「第 X 周 ⌄」快速选择器 + `+` / `⋯` 两个悬浮玻璃胶囊；移除通栏大红时间线，改为左侧当前节次高亮与今日列柔和微光短线。\n\n## 三、双端核心 Bug 修复（Android & iOS 对齐）\n\n- **校园卡 12 月收支统计修复（双端）**：新增当月流水兜底汇总与多日期格式解析（含无年份跨年倒推与分页重算），彻底解决服务端 `MONTHBILL` 返回 `0.00 / 0 笔` 导致本月消费/充值漏统的问题。\n- **天气日高低温哨兵值修复（双端）**：拦截傍晚 `9999` 等哨兵值，结合实时温度与今日逐小时温度做防御性归一化，杜绝 `9° 却显示 5°~5°` 异常。\n- **智慧树 WebView 反复登录修复（Android）**：补齐第一方/第三方 Cookie、`databaseEnabled` 与关键节点 `flush()`，放行原生 CAS `ticket` 302 重定向链并消除过早抢跳与桌面 UA 互跳。\n\n---\n\n- `versionCode = 28`、`versionName = \"0.7.10\"`，iOS `0.7.10+28`，Android 全量单元测试全部通过。",
   "highlights": [
     "双端版本号严格对齐 0.7.10 (28)：Android（versionCode = 28）与 iOS 自签版（0.7.10+28）同步升级。",
@@ -26,12 +26,12 @@
   "lanzouUrl": "https://ncxiaofeng.lanzoub.com/b0j1u822d",
   "lanzouCode": "c3bc",
   "ios": {
-    "versionName": "0.7.9",
+    "versionName": "0.7.10",
     "minOSVersion": "15.0",
-    "ipaName": "CampusPocket-iOS-0.7.9-unsigned.ipa",
-    "ipaUrl": "https://dl.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.9-unsigned.ipa",
-    "fallbackIpaUrl": "https://github.com/ncxiaofeng/CampusPocket/releases/download/ios-v0.7.9/CampusPocket-iOS-0.7.9-unsigned.ipa",
-    "sizeBytes": 9403590,
+    "ipaName": "CampusPocket-iOS-0.7.10-unsigned.ipa",
+    "ipaUrl": "https://dl.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.10-unsigned.ipa",
+    "fallbackIpaUrl": "https://github.com/ncxiaofeng/CampusPocket/releases/download/ios-v0.7.10/CampusPocket-iOS-0.7.10-unsigned.ipa",
+    "sizeBytes": 9406504,
     "sourceUrl": "https://dl.ncxiaofeng.top/source.json",
     "sideloadGuideUrl": "https://github.com/ncxiaofeng/CampusPocket/blob/main/docs/IOS_SIDELOAD.md"
   }
