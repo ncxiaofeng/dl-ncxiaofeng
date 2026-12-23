@@ -5,7 +5,7 @@
   "versionName": "0.8.0",
   "versionCode": 29,
   "releaseDate": "2026-12-23",
-  "updatedAt": "2026-12-23T20:40:19+08:00",
+  "updatedAt": "2026-12-23T21:22:35+08:00",
   "changelog": "# 冻小梨 v0.8.0（versionCode 29）更新说明\n\n本次更新聚焦「快递取件聚合」「校外访问 / 可选 AI 识别」，并新增首页深度问候与圣诞 / 中国农历新年限时主题；Android 与 iOS 自签版同步升级。\n\n## 新增：快递取件与双平台身份码聚合\n\n- **按物理驿站聚合待取件**：大字号货架取件码、平台 / 承运商标签，支持单件核销、整站核销与已取归档恢复。\n- **零 Root 多通道采集**：Android 通过短信只读扫描 / 通知监听 / 剪贴板 / 分享，iOS 通过剪贴板、WebView 页面只读同步与「快捷指令」自动化导入；验证码 / 银行 / 营销文本会被严格拒收。\n- **三级去重合单**：完整单号强匹配 → 单号后 4 位 + 承运商合并在途单 → 24 小时内同取件码 + 同归一化驿站去重；已核销状态绝不回退。\n- **多平台全承运商物流追踪**：内置淘宝 / 菜鸟、拼多多、京东、抖音、唯品会入口规则；顺丰、圆通、中通、申通、韵达、极兔、京东、邮政 EMS、德邦、菜鸟速递、丹鸟等前缀与单号规则；纯 Dart 多源无 Key 查单、退避冷却、轨迹内联取件码识别，查单失败可用快递 100 H5 页面兜底。\n- **双平台身份码亮码页**：淘宝 / 菜鸟与拼多多同屏渲染，外层液态玻璃、内部扫码区纯白底；进入自动提亮并保持常亮、退出 / 退后台恢复；拦截电商 App Scheme 自动跳转，仅用户点击「去官方 App」时按规则显式唤起。\n- **iOS 快捷指令导入**：支持 `campuspocket://parcel/import?source=ios_shortcut&text=...`，在 App 内完成解码、去重入库与导航；设置页提供 3 步配置指引。同时支持 `campuspocket://parcel/home` 与 `campuspocket://parcel/codes`。\n- **快递设置**：常用收件手机后 4 位、驿站别名归一化、拼多多 WebView / Scheme 打开模式、iOS 快捷指令指引；数据仅存本机，退出登录不会清空。\n\n## 新增 / 优化：校外访问与校园网自愈\n\n- **零信任教务代理会话预热 / 自愈**：持有门户会话时后台静默换取教务代理会话；校外同步前自动预热，自动登录凭据可用时先走门户 CAS 再换取代理，失败才回退直连 CAS。\n- **门户登录完成后自动预热**：手动完成零信任门户登录后立即尝试建立教务代理会话，无需再手动打开一次「新教务管理系统」。\n\n## 新增：可选免费 AI BYOK 识别增强\n\n- 默认推荐 **智谱 BigModel**（免费、国内直连）：`glm-4.7-flash` 文本解析 + `glm-4.6v-flash` 截图识图。\n- 所有请求由用户自己的 API Key 直连所选厂商，App 不内置任何公共 Key；API Key 在 iOS 侧存入 Keychain，Android 侧使用 Keystore 加密。\n- 未配置或调用失败时自动回退本地离线规则 / OCR；设置页提供 3 步免费申请引导。\n- 课表 / 调课 / 考试通知的智能识别弹窗新增「AI 增强识别」，仍需用户审核确认后才落库。\n\n## 新增：首页深度问候（农历 / 节气 / 习俗 / 天气建议）\n\n- **纯本地农历与节气引擎**：Android 与 iOS 同构实现，零联网、无后端；农历覆盖 1901–2100 年，支持闰月、干支与生肖（如「丙午马年」「丁未羊年」），除夕统一按「次日为正月初一」判定，腊月三十与小月廿九均能准确识别。\n- **二十四节气**：按太阳视黄经天文定气计算，2024–2035 年全部节气日期校验通过；当日展示节气与习俗，并温和预告未来 3 天内的节气。\n- **公历与农历节日库**：覆盖元旦、腊八、小年、除夕、春节（初一至初七每日不同年俗）、元宵、龙抬头、清明、端午、七夕、中秋、重阳、教师节、国庆、平安夜与圣诞节等；支持当日标题 + 问候语 + 习俗简介，以及临近 1–3 天的预告。\n- **天气生活建议**：基于实况温度、今日高低温、昼夜温差、WMO 天气码、降水与风速，按「安全风险 → 雨雪 → 高低温 → 温差 → 大风 → 紫外线 → 穿衣」优先级输出 1–2 条具体建议，避免空泛套话。\n- **首页问候卡升级**：保留原有时间段问候、日期 / 星期 / 周次，新增农历日期与节气 / 节日徽标、融合节日习俗与天气建议的深度问候；点击卡片打开「今日日历与生活贴士」液态玻璃弹窗，查看完整农历 / 干支 / 生肖、习俗介绍、近三日预告与天气建议。\n\n## 新增：圣诞 / 中国农历新年限时主题（仅在特定日期开放，可随时关闭）\n\n- **圣诞限定（`CHRISTMAS`）**：公历 12 月 23 日至 12 月 26 日（圣诞前夕、平安夜、圣诞节、节礼日）生效；采用克制的冬日松绿 + 浆果红 + 香槟金微光，浅色模式雪松白底、深色模式深松林夜空，背景叠加暖金微光与轻柔小雪。\n- **中国农历新年限定（`LUNAR_NEW_YEAR`）**：农历腊月廿八（含除夕）至正月初七，以及正月十五元宵节当日生效；采用雅致朱砂绯红 + 香槟流金，浅色模式宣纸暖白、深色模式深绛夜色，背景叠加克制的绯红 / 流金柔光。\n- **其他日期**：自动返回 `NONE`，始终使用常规液态玻璃主题，节日配色绝非常驻。\n- **用户开关**：Android `AppPreferences.seasonalThemeEnabled`（默认开启，提供 `seasonalThemeEnabledFlow` 响应式流）与 iOS `SharedPreferences` / `appState` 同步持久化；关闭后立即恢复常规主题与常规天气背景。\n- **两处入口**：①「更多 → 节日限定主题（圣诞 / 农历新年）」开关与说明；②节日期间首页问候卡右上角「圣诞限定 / 新春限定」胶囊，点击弹出“查看今日节日习俗 / 关闭节日主题”轻量菜单。\n- **可读性约束**：节日装饰只使用柔光与极小圆点，不绘制任何超出 26dp 卡片圆角的细线，不遮挡正文或破坏卡片对比度。\n\n## 修复\n\n- **晴天主页卡片顶部细线**：Android 端修正晴夜同源的未裁剪水平高光细线，改为严格裁剪在圆角卡片轮廓内的液态玻璃折射光晕，避免细线从圆角外侧悬空伸出；iOS 端经核查不存在同类未裁剪水平顶线，卡片保持圆角裁剪内的镜面高光。",
   "highlights": [
     "本次更新聚焦「快递取件聚合」「校外访问 / 可选 AI 识别」，并新增首页深度问候与圣诞 / 中国农历新年限时主题；Android 与 iOS 自签版同步升级。",
@@ -26,12 +26,12 @@
   "lanzouUrl": "https://ncxiaofeng.lanzoub.com/b0j1u822d",
   "lanzouCode": "c3bc",
   "ios": {
-    "versionName": "0.7.10",
+    "versionName": "0.8.0",
     "minOSVersion": "15.0",
-    "ipaName": "CampusPocket-iOS-0.7.10-unsigned.ipa",
-    "ipaUrl": "https://dl.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.10-unsigned.ipa",
-    "fallbackIpaUrl": "https://github.com/ncxiaofeng/CampusPocket/releases/download/ios-v0.7.10/CampusPocket-iOS-0.7.10-unsigned.ipa",
-    "sizeBytes": 9406504,
+    "ipaName": "CampusPocket-iOS-0.8.0-unsigned.ipa",
+    "ipaUrl": "https://dl.ncxiaofeng.top/releases/CampusPocket-iOS-0.8.0-unsigned.ipa",
+    "fallbackIpaUrl": "https://github.com/ncxiaofeng/CampusPocket/releases/download/ios-v0.8.0/CampusPocket-iOS-0.8.0-unsigned.ipa",
+    "sizeBytes": 9715666,
     "sourceUrl": "https://dl.ncxiaofeng.top/source.json",
     "sideloadGuideUrl": "https://github.com/ncxiaofeng/CampusPocket/blob/main/docs/IOS_SIDELOAD.md"
   }
