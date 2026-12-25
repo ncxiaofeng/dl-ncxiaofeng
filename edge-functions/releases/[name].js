@@ -1,11 +1,36 @@
 const APK_RE = /^(CampusPocket-(\d+\.\d+\.\d+[A-Za-z0-9]*(?:[-+][A-Za-z0-9.]+)?)\.apk)$/;
 const IPA_RE = /^(CampusPocket-iOS-(\d+\.\d+\.\d+[A-Za-z0-9]*(?:[-+][A-Za-z0-9.]+)?)-unsigned\.ipa)$/;
-const QUEMING_APK_RE = /^(Queming-(?:v)?(\d+\.\d+\.\d+[A-Za-z0-9]*(?:[-+][A-Za-z0-9.]+)?)(?:-release)?\.apk)$/;
+const QUEMING_APK_RE = /^(Queming-(?:v)?(\d+\.\d+\.\d+[A-Za-z0-9]*(?:-(?!release\.apk$)[A-Za-z0-9.]+|\+[A-Za-z0-9.]+)?)(?:-release)?\.apk)$/;
 
 const R2_ORIGIN = "https://cdn.ncxiaofeng.top/releases";
+const R2_TIMEOUT_MS = 8000;
+const GITHUB_TIMEOUT_MS = 15000;
 
-function resolveAsset(rawName) {
-  const name = decodeURIComponent(String(rawName || "")).trim();
+function timeoutSignal(ms) {
+  if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+    return AbortSignal.timeout(ms);
+  }
+  return undefined;
+}
+
+function cancelBodyQuietly(resp) {
+  try {
+    if (resp && resp.body && typeof resp.body.cancel === "function") {
+      const p = resp.body.cancel();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
+  } catch (_) {
+    // ignore
+  }
+}
+
+export function resolveAsset(rawName) {
+  let name;
+  try {
+    name = decodeURIComponent(String(rawName || "")).trim();
+  } catch (_) {
+    return { invalidEncoding: true };
+  }
   let m = name.match(APK_RE);
   if (m) {
     return {
@@ -45,10 +70,16 @@ function resolveAsset(rawName) {
 export async function onRequest(context) {
   const { request, params } = context;
   if (request.method !== "GET" && request.method !== "HEAD") {
-    return new Response("Method Not Allowed", { status: 405 });
+    return new Response("Method Not Allowed", {
+      status: 405,
+      headers: { Allow: "GET, HEAD" },
+    });
   }
 
   const asset = resolveAsset(params && params.name);
+  if (asset && asset.invalidEncoding) {
+    return new Response("Bad Request", { status: 400 });
+  }
   if (!asset) {
     return new Response("Not Found", { status: 404 });
   }
@@ -56,13 +87,13 @@ export async function onRequest(context) {
   const upstreamHeaders = new Headers({
     "User-Agent": "CampusPocket-EdgeOne-R2/1.0",
   });
-  const range = request.headers.get("Range");
-  if (range) upstreamHeaders.set("Range", range);
-  const ifNoneMatch = request.headers.get("If-None-Match");
-  if (ifNoneMatch) upstreamHeaders.set("If-None-Match", ifNoneMatch);
+  for (const key of ["Range", "If-None-Match", "If-Range", "If-Modified-Since"]) {
+    const val = request.headers.get(key);
+    if (val) upstreamHeaders.set(key, val);
+  }
 
   // 优先回源亚太区 Cloudflare R2（cdn.ncxiaofeng.top，零流量费、不拦截 APK/IPA）；
-  // 若 R2 未命中（例如历史老版本返回 404）或偶发异常，无缝自动回退 GitHub Releases。
+  // 若 R2 未命中（例如历史老版本返回 404）或超时/偶发异常，无缝自动回退 GitHub Releases。
   let sourceTag = "edgeone-r2";
   let upstreamResp = null;
 
@@ -72,9 +103,12 @@ export async function onRequest(context) {
         method: request.method,
         headers: upstreamHeaders,
         redirect: "follow",
+        signal: timeoutSignal(R2_TIMEOUT_MS),
       });
       if (r2Resp.ok || r2Resp.status === 206 || r2Resp.status === 304) {
         upstreamResp = r2Resp;
+      } else {
+        cancelBodyQuietly(r2Resp);
       }
     } catch (_) {
       // 回退到 GitHub Releases
@@ -83,22 +117,30 @@ export async function onRequest(context) {
 
   if (!upstreamResp) {
     sourceTag = "edgeone-github";
-    upstreamResp = await fetch(asset.githubUrl, {
-      method: request.method,
-      headers: upstreamHeaders,
-      redirect: "follow",
-    });
-
-    if (upstreamResp.status === 404 && asset.fallbackGithubUrl) {
-      upstreamResp = await fetch(asset.fallbackGithubUrl, {
+    try {
+      upstreamResp = await fetch(asset.githubUrl, {
         method: request.method,
         headers: upstreamHeaders,
         redirect: "follow",
+        signal: timeoutSignal(GITHUB_TIMEOUT_MS),
       });
+
+      if (upstreamResp.status === 404 && asset.fallbackGithubUrl) {
+        cancelBodyQuietly(upstreamResp);
+        upstreamResp = await fetch(asset.fallbackGithubUrl, {
+          method: request.method,
+          headers: upstreamHeaders,
+          redirect: "follow",
+          signal: timeoutSignal(GITHUB_TIMEOUT_MS),
+        });
+      }
+    } catch (_) {
+      return new Response("Upstream Fetch Failed", { status: 502 });
     }
   }
 
   if (!upstreamResp.ok && upstreamResp.status !== 206 && upstreamResp.status !== 304) {
+    cancelBodyQuietly(upstreamResp);
     return new Response(`Upstream Error (${upstreamResp.status})`, {
       status: upstreamResp.status,
     });
@@ -115,7 +157,13 @@ export async function onRequest(context) {
     if (val) headers.set(key, val);
   }
 
-  return new Response(request.method === "HEAD" ? null : upstreamResp.body, {
+  const emptyBodyStatus =
+    request.method === "HEAD" || upstreamResp.status === 304 || upstreamResp.status === 204;
+  if (emptyBodyStatus) {
+    cancelBodyQuietly(upstreamResp);
+  }
+
+  return new Response(emptyBodyStatus ? null : upstreamResp.body, {
     status: upstreamResp.status,
     headers,
   });

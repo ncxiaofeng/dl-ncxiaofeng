@@ -3,12 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10B981">
+  <meta name="theme-color" content="#eef7f5" id="metaThemeColor">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="darkreader-lock">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("dl-theme");
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("metaThemeColor");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#071018" : "#eef7f5");
+      } catch (e) {}
+    })();
+  </script>
   <script defer src="https://stats.ncxiaofeng.top/t.js"></script>
-  <title>冻小梨 · 应用下载中心</title>
+  <title>应用下载中心 · 冻小梨 &amp; 雀鸣</title>
   <style>
     :root {
       color-scheme: light;
@@ -481,6 +492,9 @@
     .sha-box {
       margin-top: 14px;
       padding: 10px 12px;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
       border-radius: 10px;
       background: var(--surface-subtle);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -494,6 +508,58 @@
       gap: 8px 10px;
       cursor: pointer;
       min-width: 0;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .ios-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .mini-app-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .mini-app-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #fff;
+      forced-color-adjust: none;
+      -webkit-forced-color-adjust: none;
+    }
+
+    .mini-app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mini-app-info h2 {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-app-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .sha-box > span:first-child {
@@ -614,7 +680,8 @@
     @media (max-width: 520px) {
       body { padding: 20px 12px 40px; }
 
-      .card { padding: 20px; }
+      .top-bar { backdrop-filter: blur(12px) saturate(150%); -webkit-backdrop-filter: blur(12px) saturate(150%); }
+      .card { padding: 20px; backdrop-filter: blur(10px) saturate(140%); -webkit-backdrop-filter: blur(10px) saturate(140%); }
 
       /* 顶栏：图标与文字块允许换行，高度由内容决定（min-height 兜底） */
       .hero {
@@ -686,6 +753,14 @@
         padding: 11px 12px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -737,21 +812,21 @@
       </div>
 
       <div class="btn-group">
-        <a id="androidPrimaryBtn" class="btn btn-primary" href="#" rel="noopener" data-track-download="CampusPocket-Android-主线路.apk">
-          下载 Android 最新版
+        <a id="androidPrimaryBtn" class="btn btn-primary" href="/releases/CampusPocket-0.8.0.apk" rel="noopener" data-track-download="CampusPocket-Android-主线路.apk">
+          下载 Android v0.8.0（镜像加速）
         </a>
       </div>
 
       <div class="sub-links">
-        <a id="androidFallbackLink" href="#" target="_blank" rel="noopener" data-track-download="CampusPocket-Android-GitHub备用.apk">备用线路（GitHub Releases）</a>
-        <a id="lanzouLink" href="#" target="_blank" rel="noopener" style="display:none;" data-track-download="CampusPocket-Android-蓝奏云">蓝奏云网盘</a>
-        <a id="releasePageLink" href="#" target="_blank" rel="noopener">全部历史版本</a>
+        <a id="androidFallbackLink" href="https://github.com/ncxiaofeng/CampusPocket/releases/download/v0.8.0/CampusPocket-0.8.0.apk" target="_blank" rel="noopener" data-track-download="CampusPocket-Android-GitHub备用.apk">备用线路（GitHub Releases）</a>
+        <a id="lanzouLink" href="https://ncxiaofeng.lanzoub.com/b0j1u822d" target="_blank" rel="noopener" data-track-download="CampusPocket-Android-蓝奏云">蓝奏云网盘（提取码 c3bc）</a>
+        <a id="releasePageLink" href="https://github.com/ncxiaofeng/CampusPocket/releases/latest" target="_blank" rel="noopener">全部历史版本</a>
       </div>
 
-      <div id="shaBox" class="sha-box" title="点击复制 SHA-256 校验值" style="display:none;">
+      <button id="shaBox" class="sha-box" type="button" title="点击复制 SHA-256 校验值" style="display:none;">
         <span>SHA-256: <span id="shaValue"></span></span>
         <span class="sha-copy">复制</span>
-      </div>
+      </button>
     </section>
 
     <!-- iOS 自签卡片 -->
@@ -760,21 +835,46 @@
         <span>iOS 自签版（SideStore / AltStore）</span>
         <span id="iosRec" class="tag-rec" style="display:none;">推荐当前设备</span>
       </div>
+      <div id="iosMeta" class="ios-meta">v0.8.0 · 9.27 MB · 支持 iOS 15.0+（免费 Apple ID 自签）</div>
 
       <div class="btn-group">
-        <a id="sidestoreBtn" class="btn btn-ios" href="#" data-track-download="CampusPocket-iOS-SideStore源">
+        <a id="sidestoreBtn" class="btn btn-ios" href="sidestore://source?url=https%3A%2F%2Fdl.ncxiaofeng.top%2Fsource.json" data-track-download="CampusPocket-iOS-SideStore源">
           一键添加到 SideStore（推荐）
         </a>
         <div class="btn-row">
-          <a id="altstoreBtn" class="btn btn-secondary" href="#" data-track-download="CampusPocket-iOS-AltStore源">添加到 AltStore</a>
+          <a id="altstoreBtn" class="btn btn-secondary" href="altstore://source?url=https%3A%2F%2Fdl.ncxiaofeng.top%2Fsource.json" data-track-download="CampusPocket-iOS-AltStore源">添加到 AltStore</a>
           <button id="copySourceBtn" class="btn btn-secondary" type="button">复制更新源链接</button>
         </div>
       </div>
 
       <div class="sub-links">
-        <a id="ipaPrimaryLink" href="#" rel="noopener" data-track-download="CampusPocket-iOS-主线路.ipa">下载 .ipa 安装包（高速）</a>
-        <a id="ipaFallbackLink" href="#" target="_blank" rel="noopener" data-track-download="CampusPocket-iOS-GitHub备用.ipa">GitHub 备用 .ipa</a>
-        <a id="sideloadGuideLink" href="#" target="_blank" rel="noopener">iOS 自签教程</a>
+        <a id="ipaPrimaryLink" href="/releases/CampusPocket-iOS-0.8.0-unsigned.ipa" rel="noopener" data-track-download="CampusPocket-iOS-主线路.ipa">下载 .ipa 安装包（镜像加速）</a>
+        <a id="ipaFallbackLink" href="https://github.com/ncxiaofeng/CampusPocket/releases/download/ios-v0.8.0/CampusPocket-iOS-0.8.0-unsigned.ipa" target="_blank" rel="noopener" data-track-download="CampusPocket-iOS-GitHub备用.ipa">GitHub 备用 .ipa</a>
+        <a id="sideloadGuideLink" href="https://ecut.app.ncxiaofeng.top/ios-guide" target="_blank" rel="noopener">iOS 自签教程</a>
+      </div>
+    </section>
+
+    <!-- 雀鸣 Android 下载卡片 -->
+    <section id="quemingCard" class="card">
+      <div class="section-title">
+        <span>其他自研应用镜像</span>
+        <span class="tag-rec">Android 离线联机</span>
+      </div>
+      <div class="mini-app-row">
+        <div class="mini-app-icon"><img src="/assets/icon-queming.webp" width="50" height="50" alt="雀鸣 Queming 应用图标"></div>
+        <div class="mini-app-info">
+          <h2>雀鸣 · Queming <span class="version-pill">v3.0.3</span></h2>
+          <p>国风原生 Kotlin 本地联机棋牌（Wi-Fi 热点直连 · 离线可玩）</p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-secondary" href="/releases/Queming-3.0.3.apk" rel="noopener" data-track-download="Queming-3.0.3.apk">
+          下载雀鸣 Android v3.0.3（国内镜像）
+        </a>
+      </div>
+      <div class="sub-links">
+        <a href="https://github.com/ncxiaofeng/queming/releases/tag/v3.0.3" target="_blank" rel="noopener" data-track-download="Queming-3.0.3-GitHub">GitHub Releases 备用</a>
+        <a href="https://github.com/ncxiaofeng/queming" target="_blank" rel="noopener">项目主页</a>
       </div>
     </section>
 
@@ -806,13 +906,22 @@
       const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       const isAndroid = /Android/i.test(ua);
 
-      // 1. 微信 / QQ 内置浏览器引导
+      // 1. 微信 / QQ 内置浏览器引导（锁定背景滚动 + Esc 关闭）
       const wxMask = document.getElementById("wxMask");
-      if (isWeChatOrQQ) {
+      function openWxMask() {
         wxMask.classList.add("show");
+        document.body.style.overflow = "hidden";
       }
-      document.getElementById("wxDismiss").addEventListener("click", function () {
+      function closeWxMask() {
         wxMask.classList.remove("show");
+        document.body.style.overflow = "";
+      }
+      if (isWeChatOrQQ) {
+        openWxMask();
+      }
+      document.getElementById("wxDismiss").addEventListener("click", closeWxMask);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && wxMask.classList.contains("show")) closeWxMask();
       });
 
       // 2. 平台推荐高亮 & 排序
@@ -844,20 +953,35 @@
 
       async function copyText(text, okMsg) {
         try {
-          await navigator.clipboard.writeText(text);
-          showToast(okMsg);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(okMsg);
+            return;
+          }
         } catch (_) {
+          // 回退至 execCommand
+        }
+        try {
           const input = document.createElement("textarea");
           input.value = text;
+          input.setAttribute("readonly", "");
           input.style.position = "fixed";
           input.style.opacity = "0";
           document.body.appendChild(input);
           input.select();
-          document.execCommand("copy");
+          const ok = document.execCommand("copy");
           document.body.removeChild(input);
-          showToast(okMsg);
+          showToast(ok ? okMsg : "复制失败，请手动长按复制");
+        } catch (_) {
+          showToast("复制失败，请手动长按复制");
         }
       }
+
+      // 无条件绑定更新源复制（即便 version.json 加载失败也可复制默认源）
+      let currentSourceUrl = location.origin + "/source.json";
+      document.getElementById("copySourceBtn").addEventListener("click", function () {
+        copyText(currentSourceUrl, "已复制更新源地址");
+      });
 
       // 3. 动态拉取 version.json
       fetch("./version.json", { cache: "no-store" })
@@ -909,11 +1033,16 @@
           // iOS 按钮
           const ios = data.ios || {};
           const sourceUrl = ios.sourceUrl || (location.origin + "/source.json");
+          currentSourceUrl = sourceUrl;
           document.getElementById("sidestoreBtn").href = "sidestore://source?url=" + encodeURIComponent(sourceUrl);
           document.getElementById("altstoreBtn").href = "altstore://source?url=" + encodeURIComponent(sourceUrl);
-          document.getElementById("copySourceBtn").addEventListener("click", function () {
-            copyText(sourceUrl, "已复制更新源地址");
-          });
+          const iosMetaEl = document.getElementById("iosMeta");
+          if (iosMetaEl && ios.versionName) {
+            const iosParts = ["v" + ios.versionName];
+            if (ios.sizeBytes) iosParts.push(formatBytes(ios.sizeBytes));
+            if (ios.minOSVersion) iosParts.push("支持 iOS " + ios.minOSVersion + "+");
+            iosMetaEl.textContent = iosParts.join(" · ") + "（免费 Apple ID 自签）";
+          }
 
           const primaryIpa = useGithub ? (ios.fallbackIpaUrl || ios.ipaUrl) : (ios.ipaUrl || ios.fallbackIpaUrl);
           const fallbackIpa = useGithub ? (ios.ipaUrl || ios.fallbackIpaUrl) : (ios.fallbackIpaUrl || ios.ipaUrl);
@@ -940,25 +1069,33 @@
           });
         })
         .catch(function (err) {
-          document.getElementById("versionPill").textContent = "加载失败";
-          document.getElementById("changelogList").innerHTML = "<li>读取 version.json 失败：" + err.message + "</li>";
+          document.getElementById("versionPill").textContent = "v0.8.0 (离线兜底)";
+          const list = document.getElementById("changelogList");
+          list.textContent = "";
+          const li = document.createElement("li");
+          li.textContent = "读取 version.json 失败（" + (err && err.message ? err.message : "网络异常") + "），上方默认下载链接仍可直接使用。";
+          list.appendChild(li);
         });
 
-      // 4. 深浅主题切换（持久化 + 系统跟随）
+      // 4. 深浅主题切换（持久化 + 系统跟随 + theme-color 同步）
       (function initTheme() {
         const root = document.documentElement;
         const btn = document.getElementById("themeToggle");
-        const saved = localStorage.getItem("dl-theme");
+        const metaTheme = document.getElementById("metaThemeColor");
+        function readStore(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+        function writeStore(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+        const saved = readStore("dl-theme");
         const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         function apply(theme) {
           root.setAttribute("data-theme", theme);
+          if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#071018" : "#eef7f5");
           if (btn) btn.textContent = theme === "dark" ? "浅色" : "深色";
         }
         apply(saved || (prefersDark ? "dark" : "light"));
         if (btn) {
           btn.addEventListener("click", function () {
             const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-            localStorage.setItem("dl-theme", next);
+            writeStore("dl-theme", next);
             apply(next);
           });
         }

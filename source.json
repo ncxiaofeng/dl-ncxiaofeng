@@ -2,7 +2,7 @@
   "name": "冻小梨 iOS 自签源",
   "subtitle": "东华理工大学纯本地校园聚合 App（未越狱免费自签）",
   "description": "面向东华理工大学（ECUT）学生的纯本地校园服务 App，零付费开发者权限，支持 SideStore / AltStore 免费 Apple ID 自签与续签。",
-  "iconURL": "https://raw.githubusercontent.com/ncxiaofeng/CampusPocket/main/ios_flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+  "iconURL": "https://dl.ncxiaofeng.top/assets/app-icon.png",
   "website": "https://dl.ncxiaofeng.top",
   "tintColor": "#10B981",
   "apps": [
@@ -12,14 +12,14 @@
       "developerName": "ncxiaofeng",
       "subtitle": "课表 · 成绩 · 电费 · U净 · 798 · 学习通 · 校园卡",
       "localizedDescription": "东华理工大学校园服务聚合 App（iOS 未越狱免费自签版）。纯本地无后端，凭据仅保存于本机 Keychain，支持校园网直连、校外 WebVPN 代理、电费、U净免配置、慧生活798、学习通与离线扫码。",
-      "iconURL": "https://raw.githubusercontent.com/ncxiaofeng/CampusPocket/main/ios_flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "iconURL": "https://dl.ncxiaofeng.top/assets/app-icon.png",
       "tintColor": "#10B981",
       "category": "utilities",
       "versions": [
         {
           "version": "0.8.0",
           "date": "2026-12-23",
-          "localizedDescription": "# 冻小梨 iOS 自签版 0.8.0\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9715666 bytes\n- **自签与 7 天续签指南**：查看仓库内 [docs/IOS_SIDELOAD.md](https://github.com/ncxiaofeng/CampusPocket/blob/main/docs/IOS_SIDELOAD.md)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
+          "localizedDescription": "# 冻小梨 iOS 自签版 0.8.0\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9715666 bytes\n- **自签与 7 天续签指南**：查看仓库内 [冻小梨 iOS 自签教程](https://ecut.app.ncxiaofeng.top/ios-guide)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
           "downloadURL": "https://dl.ncxiaofeng.top/releases/CampusPocket-iOS-0.8.0-unsigned.ipa",
           "size": 9715666,
           "minOSVersion": "15.0"
@@ -27,7 +27,7 @@
         {
           "version": "0.7.10",
           "date": "2026-12-13",
-          "localizedDescription": "# 冻小梨 iOS 自签版 0.7.10\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9406504 bytes\n- **自签与 7 天续签指南**：查看仓库内 [docs/IOS_SIDELOAD.md](https://github.com/ncxiaofeng/CampusPocket/blob/main/docs/IOS_SIDELOAD.md)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
+          "localizedDescription": "# 冻小梨 iOS 自签版 0.7.10\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9406504 bytes\n- **自签与 7 天续签指南**：查看仓库内 [冻小梨 iOS 自签教程](https://ecut.app.ncxiaofeng.top/ios-guide)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
           "downloadURL": "https://dl.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.10-unsigned.ipa",
           "size": 9406504,
           "minOSVersion": "15.0"
@@ -35,7 +35,7 @@
         {
           "version": "0.7.9",
           "date": "2026-12-11",
-          "localizedDescription": "# 冻小梨 iOS 自签版 0.7.9\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9403590 bytes\n- **自签与 7 天续签指南**：查看仓库内 [docs/IOS_SIDELOAD.md](https://github.com/ncxiaofeng/CampusPocket/blob/main/docs/IOS_SIDELOAD.md)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
+          "localizedDescription": "# 冻小梨 iOS 自签版 0.7.9\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9403590 bytes\n- **自签与 7 天续签指南**：查看仓库内 [冻小梨 iOS 自签教程](https://ecut.app.ncxiaofeng.top/ios-guide)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
           "downloadURL": "https://dl.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.9-unsigned.ipa",
           "size": 9403590,
           "minOSVersion": "15.0"
@@ -43,32 +43,32 @@
         {
           "version": "0.7.8b",
           "date": "2026-12-11",
-          "localizedDescription": "# 冻小梨 iOS 自签版 0.7.8b\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9403590 bytes\n- **自签与 7 天续签指南**：查看仓库内 [docs/IOS_SIDELOAD.md](https://github.com/ncxiaofeng/CampusPocket/blob/main/docs/IOS_SIDELOAD.md)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
-          "downloadURL": "https://files.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.8b-unsigned.ipa",
+          "localizedDescription": "# 冻小梨 iOS 自签版 0.7.8b\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9403590 bytes\n- **自签与 7 天续签指南**：查看仓库内 [冻小梨 iOS 自签教程](https://ecut.app.ncxiaofeng.top/ios-guide)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
+          "downloadURL": "https://dl.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.8b-unsigned.ipa",
           "size": 9403590,
           "minOSVersion": "15.0"
         },
         {
           "version": "0.7.8",
           "date": "2026-12-08",
-          "localizedDescription": "# 冻小梨 iOS 自签版 0.7.8\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9034662 bytes\n- **自签与 7 天续签指南**：查看仓库内 [docs/IOS_SIDELOAD.md](https://github.com/ncxiaofeng/CampusPocket/blob/main/docs/IOS_SIDELOAD.md)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
-          "downloadURL": "https://files.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.8-unsigned.ipa",
+          "localizedDescription": "# 冻小梨 iOS 自签版 0.7.8\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9034662 bytes\n- **自签与 7 天续签指南**：查看仓库内 [冻小梨 iOS 自签教程](https://ecut.app.ncxiaofeng.top/ios-guide)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
+          "downloadURL": "https://dl.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.8-unsigned.ipa",
           "size": 9034662,
           "minOSVersion": "15.0"
         },
         {
           "version": "0.7.7",
           "date": "2026-12-07",
-          "localizedDescription": "# 冻小梨 iOS 自签版 0.7.7\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9033817 bytes\n- **自签与 7 天续签指南**：查看仓库内 [docs/IOS_SIDELOAD.md](https://github.com/ncxiaofeng/CampusPocket/blob/main/docs/IOS_SIDELOAD.md)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
-          "downloadURL": "https://files.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.7-unsigned.ipa",
+          "localizedDescription": "# 冻小梨 iOS 自签版 0.7.7\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9033817 bytes\n- **自签与 7 天续签指南**：查看仓库内 [冻小梨 iOS 自签教程](https://ecut.app.ncxiaofeng.top/ios-guide)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
+          "downloadURL": "https://dl.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.7-unsigned.ipa",
           "size": 9033817,
           "minOSVersion": "15.0"
         },
         {
           "version": "0.7.6",
           "date": "2026-12-05",
-          "localizedDescription": "# 冻小梨 iOS 自签版 0.7.6\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9033822 bytes\n- **自签与 7 天续签指南**：查看仓库内 [docs/IOS_SIDELOAD.md](https://github.com/ncxiaofeng/CampusPocket/blob/main/docs/IOS_SIDELOAD.md)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
-          "downloadURL": "https://release-1497478895.cos.ap-shanghai.myqcloud.com/releases/CampusPocket-iOS-0.7.6-unsigned.ipa",
+          "localizedDescription": "# 冻小梨 iOS 自签版 0.7.6\n\n专为**未越狱 iPhone** 构建的未签名 IPA，无需付费苹果开发者账号，使用个人免费 Apple ID 通过 **SideStore / Sideloadly / AltStore** 即可手动自签安装。\n\n- **安装包大小**：9033822 bytes\n- **自签与 7 天续签指南**：查看仓库内 [冻小梨 iOS 自签教程](https://ecut.app.ncxiaofeng.top/ios-guide)\n- **安全边界**：纯本地无后端，不含 Push / App Groups / Widget 扩展（只占免费 Apple ID 的 1 个 App 名额）。",
+          "downloadURL": "https://dl.ncxiaofeng.top/releases/CampusPocket-iOS-0.7.6-unsigned.ipa",
           "size": 9033822,
           "minOSVersion": "15.0"
         },
